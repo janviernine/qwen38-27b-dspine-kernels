@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-01",
+  "gpu": "RTX PRO 6000 Blackwell",
+  "layer": {
+    "N": 13824,
+    "K": 5120,
+    "bytes_mb": 39.8
+  },
+  "table": [
+    {
+      "M": 1,
+      "fp32_reduce": true,
+      "us": 26.9,
+      "gbs": 1482
+    },
+    {
+      "M": 1,
+      "fp32_reduce": false,
+      "us": 23.7,
+      "gbs": 1678
+    },
+    {
+      "M": 17,
+      "fp32_reduce": true,
+      "us": 25.8,
+      "gbs": 1543
+    },
+    {
+      "M": 17,
+      "fp32_reduce": false,
+      "us": 22.0,
+      "gbs": 1810
+    },
+    {
+      "M": 32,
+      "fp32_reduce": true,
+      "us": 25.0,
+      "gbs": 1594
+    },
+    {
+      "M": 32,
+      "fp32_reduce": false,
+      "us": 22.3,
+      "gbs": 1784
+    },
+    {
+      "M": 64,
+      "fp32_reduce": true,
+      "us": 35.5,
+      "gbs": 1122
+    },
+    {
+      "M": 64,
+      "fp32_reduce": false,
+      "us": 33.6,
+      "gbs": 1185
+    }
+  ],
+  "headline": "M=17: use_fp32_reduce=False is 22.0us vs 25.8us = -14.7% kernel time (+15% effective)",
+  "caveats": [
+    "39.8 MB working set may be L2-resident across iterations -> absolute GB/s optimistic; relative delta should hold",
+    "use_fp32_reduce=False writes partials without the fp32 scratch reduction -> check determinism and greedy equivalence before shipping",
+    "single layer; real step issues 262 calls over 13.74 GB, so cold-cache behaviour must be re-measured in situ"
+  ],
+  "source": "SGLang 0.5.22 marlin_utils.py: USE_FP32_REDUCE_DEFAULT=True; should_use_atomic_add_reduce() returns False for n>=2048, so our wide layers never take the atomic path"
+}
