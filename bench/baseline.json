@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "c1_512_code": {
+    "record_2026_11_17": 280.1,
+    "rerun_boot1": 267.6,
+    "rerun_boot2": 273.1
+  },
+  "c1_256": {
+    "record": 249.1,
+    "rerun": [
+      238.2,
+      236.7
+    ]
+  },
+  "c1_median6": {
+    "record": 178.77,
+    "rerun": [
+      158.02,
+      171.94
+    ]
+  },
+  "c4_aggregate": {
+    "record": 505.1,
+    "rerun": 497.5
+  },
+  "c8_aggregate": {
+    "record": 693.4,
+    "rerun_skill": [
+      610.77,
+      666.97
+    ],
+    "rerun_incumbent": 695.4
+  },
+  "acceptance_median": {
+    "record": 3.53,
+    "measured": 3.6
+  },
+  "step_ms": 18.8,
+  "bytes_per_step_gb": 20.27,
+  "measured_bandwidth_gbs": 1640,
+  "roofline": {
+    "acc_5.40": 437,
+    "acc_3.53": 286
+  }
+}

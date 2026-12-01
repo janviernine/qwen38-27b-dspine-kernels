@@ -1,0 +1,13 @@
+# Engine pins (reproduce this baseline)
+
+sglang==0.5.22
+flashinfer-python==0.7.1
+torch==2.14.1+cu130
+CUDA 13.0, driver 581.42
+sglang_dspine==0.2.0 (editable /workspace/dspine)
+  upstream HEAD: d211869ac168b756e197f7607ff37cd342b50fb2
+  local branch:  local/fa4-flashinfer-backends (see patches/)
+
+Launch (the measured winner):
+  serve-dspine.sh  ->  slots 40, graphs 1 2 4 8, maxreq 8, fp8_e4m3 KV,
+                       mem-fraction-static 0.62, ctx 262144

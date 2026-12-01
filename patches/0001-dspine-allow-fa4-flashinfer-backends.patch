@@ -1,0 +1,16 @@
+diff --git a/sglang_dspine/layers/attention.py b/sglang_dspine/layers/attention.py
+index b8479b5..3a367c4 100644
+--- a/sglang_dspine/layers/attention.py
++++ b/sglang_dspine/layers/attention.py
+@@ -3,7 +3,10 @@
+ WINDOW = 8192
+ BLOCK_SIZE = 16
+ NUM_LAYERS = 5
+-BACKENDS = frozenset(("fa3",))
++# LOCAL PATCH 2026-11-13: FA3 is SM80-90 only; this box is SM120 (RTX PRO 6000 Blackwell).
++# fa4/flashinfer are the SM100+ backends. Unaudited by the authors — acceptance is checked
++# against the published numbers before any result is trusted.
++BACKENDS = frozenset(("fa3", "fa4", "flashinfer"))
+ 
+ 
+ def _get(config, name, default=None):
