@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-01",
+  "verdict": "NULL \u2014 microbench delta did not transfer",
+  "microbench": {
+    "M17_fp32_reduce_True_us": 25.8,
+    "M17_fp32_reduce_False_us": 22.0,
+    "delta": "-14.7% kernel time",
+    "caveat": "39.8 MB layer was L2-resident"
+  },
+  "in_situ": {
+    "flag_on_512": [
+      272.5,
+      272.3
+    ],
+    "flag_on_256": [
+      247.1,
+      245.1
+    ],
+    "reverted_512": 272.4,
+    "reverted_256": 240.6,
+    "panel_median_flag_on": 225.1,
+    "panel_median_baseline_today": [
+      230.9,
+      228.8
+    ],
+    "acceptance": [
+      5.28,
+      3.01,
+      5.35
+    ]
+  },
+  "quality": "3 prompts, greedy, thinking off, 220 tok: BYTE-IDENTICAL before vs after (989/643/1064 chars) \u2014 the change is safe, just useless here",
+  "why": "real step streams 13.74 GB cold from HBM; the ~6 MB fp32 scratch per call is a rounding error there. My test layer fit in cache, where the scratch traffic was a large fraction.",
+  "action": "reverted file to upstream default, restarted without the env var, re-benched: 272.4 @512 (identical)",
+  "next": "graph gaps (1.87 ms) and the fused GDN state+conv1d kernel (96 launches/step) are the remaining c1 levers"
+}
